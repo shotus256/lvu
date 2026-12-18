@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -164,7 +165,6 @@
       justify-content: space-between;
       align-items: flex-end;
       padding: 0 2%;
-      z-index: 2;
     }
 
     .character {
@@ -204,7 +204,6 @@
       padding: 0 15px;
       text-align: center;
       pointer-events: none;
-      z-index: 2;
     }
 
     .reveal-item {
@@ -243,42 +242,6 @@
       font-size: 17px;
       font-weight: 800;
       margin-top: 12px;
-    }
-
-    /* РИСУЮЩЕЕСЯ СЕРДЦЕ */
-
-    .heart-outline {
-      position: absolute;
-      width: min(94vw, 950px);
-      height: 94%;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      overflow: visible;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .heart-line {
-      fill: none;
-      stroke: #f3a9bd;
-      stroke-width: 3;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-dasharray: 1200;
-      stroke-dashoffset: 1200;
-      opacity: 0;
-    }
-
-    .heart-outline.draw .heart-line {
-      opacity: 1;
-      animation: drawHeart 3.8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-    }
-
-    @keyframes drawHeart {
-      to {
-        stroke-dashoffset: 0;
-      }
     }
 
     /* ТЕЛЕФОНЫ */
@@ -321,15 +284,6 @@
       .venue {
         font-size: 16px;
       }
-
-      .heart-outline {
-        width: 105vw;
-        height: 88%;
-      }
-
-      .heart-line {
-        stroke-width: 3.5;
-      }
     }
 
     @media (max-height: 600px) {
@@ -340,16 +294,6 @@
 
       .date-reveal {
         top: 5%;
-      }
-
-      .heart-outline {
-        height: 100%;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .heart-outline.draw .heart-line {
-        animation-duration: 0.01ms;
       }
     }
   </style>
@@ -391,10 +335,9 @@
   <!-- МУЗЫКА -->
   <audio id="music" src="song.mp3" preload="auto"></audio>
 
-  <!-- ОСНОВНАЯ СЦЕНА -->
+  <!-- СЦЕНА -->
   <div class="scene" id="scene">
 
-    <!-- НАДПИСИ -->
     <div class="date-reveal">
       <div class="date-caption reveal-item" id="caption">
         У НАС С ТОБОЙ СВИДАНИЕ
@@ -413,7 +356,6 @@
       </div>
     </div>
 
-    <!-- ПЕРСОНАЖИ -->
     <div class="characters">
       <img src="his.png" class="character his" alt="Он">
 
@@ -424,37 +366,6 @@
         alt="Она"
       >
     </div>
-
-    <!-- SVG СЕРДЦЕ -->
-    <svg
-      class="heart-outline"
-      id="heart"
-      viewBox="0 0 1000 850"
-      preserveAspectRatio="xMidYMid meet"
-      aria-hidden="true"
-    >
-      <!-- Левая линия -->
-      <path
-        class="heart-line left-line"
-        d="
-          M 500 155
-          C 420 65, 285 35, 175 115
-          C 45 210, 85 390, 205 525
-          C 300 635, 405 745, 500 810
-        "
-      />
-
-      <!-- Правая линия -->
-      <path
-        class="heart-line right-line"
-        d="
-          M 500 155
-          C 580 65, 715 35, 825 115
-          C 955 210, 915 390, 795 525
-          C 700 635, 595 745, 500 810
-        "
-      />
-    </svg>
 
   </div>
 
@@ -492,7 +403,6 @@
       const music = document.getElementById("music");
       const intro = document.getElementById("intro");
       const scene = document.getElementById("scene");
-
       const his = document.querySelector(".his");
       const her = document.getElementById("herCharacter");
 
@@ -501,7 +411,6 @@
       const time = document.getElementById("time");
       const venue = document.getElementById("venue");
 
-      const heart = document.getElementById("heart");
       const button = document.getElementById("startButton");
 
       button.disabled = true;
@@ -515,17 +424,17 @@
       intro.classList.add("hide");
       scene.classList.add("active");
 
-      // Он плавно движется к центру
+      // Сначала он плавно двигается к центру
       setTimeout(() => {
         his.classList.add("move-center");
       }, 100);
 
-      // Она медленно приближается к нему
+      // После этого она медленно приближается к нему
       setTimeout(() => {
         her.classList.add("kiss");
       }, 2700);
 
-      // По очереди появляются надписи
+      // Когда персонажи встретились, появляется текст
       setTimeout(() => {
         caption.classList.add("show");
       }, 7400);
@@ -541,11 +450,6 @@
       setTimeout(() => {
         venue.classList.add("show");
       }, 10400);
-
-      // В завершение рисуется сердце
-      setTimeout(() => {
-        heart.classList.add("draw");
-      }, 11600);
     }
   </script>
 
