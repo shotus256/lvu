@@ -1,457 +1,248 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
   <title>бурмалда</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900;1000&display=swap" rel="stylesheet">
 
   <style>
-    * {
-      box-sizing: border-box;
+    :root {
+      --ink: #080808;
+      --pink: #f2a9bd;
+      --figure-width: clamp(145px, 22vw, 265px);
     }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      overflow: hidden;
-      background: #fff;
-      color: #000;
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%; margin: 0; overflow: hidden;
+      background: #fff; color: var(--ink);
       font-family: "Nunito", sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
-
-    button, input {
-      font: inherit;
+    button, input { font: inherit; }
+    .password-screen, .intro, .scene {
+      position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh;
+      background: #fff;
     }
-
-    /* ЭКРАН ПАРОЛЯ */
-
     .password-screen {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #fff;
-      z-index: 10;
-      transition: opacity 0.7s ease, visibility 0.7s ease;
+      z-index: 10; display: flex; align-items: center; justify-content: center;
+      padding: 24px; transition: opacity .7s ease, visibility .7s ease;
     }
-
-    .password-screen.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .password-box {
-      width: min(85%, 360px);
-      text-align: center;
-    }
-
+    .password-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .password-box { width: min(100%, 360px); text-align: center; }
     .password-box h1 {
-      font-size: clamp(25px, 6vw, 34px);
-      font-weight: 1000;
-      margin: 0 0 28px;
+      margin: 0 0 26px; font-size: clamp(27px, 6vw, 35px);
+      line-height: 1.1; font-weight: 1000;
     }
-
     .password-input {
-      width: 100%;
-      padding: 16px 18px;
-      border: 2px solid #000;
-      border-radius: 18px;
-      outline: none;
-      text-align: center;
-      font-size: 17px;
-      font-weight: 700;
-      background: white;
-      color: black;
+      display: block; width: 100%; min-height: 54px; padding: 14px 18px;
+      border: 2px solid var(--ink); border-radius: 18px; outline: none;
+      background: #fff; color: var(--ink); text-align: center;
+      font-size: 17px; font-weight: 800;
     }
-
-    .password-input:focus {
-      border-color: #777;
+    .password-input:focus { border-color: #888; }
+    .password-button, .start-button {
+      min-height: 50px; margin-top: 15px; padding: 12px 34px;
+      border: 0; border-radius: 30px; background: var(--ink); color: #fff;
+      font-size: 17px; font-weight: 900; cursor: pointer;
+      transition: transform .2s ease, opacity .2s ease;
     }
-
-    .password-button,
-    .start-button {
-      margin-top: 15px;
-      padding: 14px 35px;
-      border: none;
-      border-radius: 30px;
-      background: #000;
-      color: #fff;
-      font-size: 17px;
-      font-weight: 900;
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-
-    .password-button:active,
-    .start-button:active {
-      transform: scale(0.95);
-    }
-
-    .error {
-      min-height: 25px;
-      margin-top: 16px;
-      font-size: 14px;
-      font-weight: 800;
-      color: #000;
-    }
-
-    /* ЭКРАН С НАУШНИКАМИ */
-
+    .password-button:active, .start-button:active { transform: scale(.96); }
+    .password-button:focus-visible, .start-button:focus-visible,
+    .password-input:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
+    .error { min-height: 25px; margin-top: 14px; font-size: 14px; font-weight: 900; }
     .intro {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background: #fff;
-      z-index: 5;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.8s ease, visibility 0.8s ease;
+      z-index: 5; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; padding: 24px; opacity: 0; visibility: hidden;
+      transition: opacity .8s ease, visibility .8s ease;
     }
-
-    .intro.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .intro.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
+    .intro.active { opacity: 1; visibility: visible; }
+    .intro.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .intro p {
-      margin: 0 0 20px;
-      font-size: clamp(20px, 5vw, 27px);
-      font-weight: 1000;
-      text-align: center;
+      max-width: 90vw; margin: 0 0 18px; text-align: center;
+      font-size: clamp(20px, 5vw, 28px); line-height: 1.2; font-weight: 1000;
     }
-
-    /* ОСНОВНАЯ СЦЕНА */
-
     .scene {
-      position: fixed;
-      inset: 0;
-      background: #fff;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 1s ease;
-      overflow: hidden;
+      z-index: 1; overflow: hidden; opacity: 0; visibility: hidden;
+      transition: opacity 1s ease, visibility 1s ease; isolation: isolate;
     }
+    .scene.active { opacity: 1; visibility: visible; }
 
-    .scene.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    /* ПЕРСОНАЖИ */
-
-    .characters {
-      position: absolute;
-      bottom: 5%;
-      left: 0;
-      width: 100%;
-      height: 420px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      padding: 0 2%;
-    }
-
-    .character {
-      width: min(32vw, 230px);
-      height: auto;
-      object-fit: contain;
-      object-position: bottom;
-      display: block;
-      will-change: transform;
-    }
-
-    .his {
-      z-index: 1;
-      transition: transform 2.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .his.move-center {
-      transform: translateX(32vw);
-    }
-
-    .her {
-      z-index: 2;
-      transition: transform 4.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .her.kiss {
-      transform: translateX(-30vw);
-    }
-
-    /* ТЕКСТ СВИДАНИЯ */
-
+    /* Надписи */
     .date-reveal {
-      position: absolute;
-      top: 13%;
-      left: 0;
-      width: 100%;
-      padding: 0 15px;
-      text-align: center;
-      pointer-events: none;
+      position: absolute; z-index: 3; top: max(8%, env(safe-area-inset-top));
+      left: 0; width: 100%; padding: 0 18px; text-align: center; pointer-events: none;
     }
-
     .reveal-item {
-      opacity: 0;
-      transform: translateY(18px);
+      opacity: 0; transform: translateY(14px);
       transition: opacity 1s ease, transform 1s ease;
     }
-
-    .reveal-item.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
+    .reveal-item.show { opacity: 1; transform: translateY(0); }
     .date-caption {
-      font-size: 15px;
-      font-weight: 1000;
-      letter-spacing: 1px;
-      margin-bottom: 15px;
+      margin-bottom: clamp(8px, 2vh, 16px); font-size: clamp(12px, 1.7vw, 16px);
+      line-height: 1.25; letter-spacing: .08em; font-weight: 1000;
     }
-
     .date {
-      font-size: clamp(60px, 12vw, 105px);
-      font-weight: 1000;
-      letter-spacing: -5px;
-      color: #000;
-      line-height: 1;
+      color: #000; font-size: clamp(62px, 11vw, 112px);
+      line-height: .98; letter-spacing: -.065em; font-weight: 1000;
     }
+    .time { margin-top: clamp(8px, 2vh, 16px); font-size: clamp(25px, 4vw, 38px); line-height: 1; font-weight: 900; }
+    .venue { margin-top: 10px; font-size: clamp(15px, 2vw, 19px); font-weight: 900; }
 
-    .time {
-      font-size: clamp(24px, 5vw, 35px);
-      font-weight: 900;
-      margin-top: 15px;
+    /* Персонажи */
+    .character {
+      position: absolute; z-index: 2; bottom: max(2.5%, env(safe-area-inset-bottom));
+      display: block; width: auto; height: min(66vh, 570px); max-width: 42vw;
+      object-fit: contain; object-position: center bottom; user-select: none;
+      -webkit-user-drag: none; will-change: left, right;
     }
+    .his { left: 5vw; transition: left 2.5s cubic-bezier(.22, 1, .36, 1); }
+    .his.move-center { left: calc(50% - var(--figure-width) - 8px); }
+    .her { right: 5vw; transition: right 4.5s cubic-bezier(.16, 1, .3, 1); }
+    .her.kiss { right: calc(50% - var(--figure-width) - 8px); }
 
-    .venue {
-      font-size: 17px;
-      font-weight: 800;
-      margin-top: 12px;
+    /* Контур сердца — толстая линия со свечением */
+    .heart-outline {
+      position: absolute; z-index: 4; inset: 0; width: 100%; height: 100%;
+      overflow: visible; pointer-events: none;
     }
-
-    /* ТЕЛЕФОНЫ */
+    .heart-line {
+      fill: none;
+      stroke: var(--pink);
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      filter: drop-shadow(0 0 6px rgba(242, 169, 189, 0.55));
+    }
+    .heart-outline.draw .heart-line {
+      opacity: 1;
+      animation: draw-heart 4.2s cubic-bezier(.55, 0, .35, 1) forwards;
+    }
+    @keyframes draw-heart { to { stroke-dashoffset: 0; } }
 
     @media (max-width: 600px) {
-      .characters {
-        height: 330px;
-        padding: 0 1%;
-        bottom: 4%;
-      }
-
+      :root { --figure-width: min(42vw, 185px); }
+      .date-reveal { top: max(8%, env(safe-area-inset-top)); padding-inline: 12px; }
+      .date-caption { font-size: clamp(11px, 3.2vw, 14px); letter-spacing: .055em; }
+      .date { font-size: clamp(58px, 16vw, 82px); }
+      .time { font-size: clamp(24px, 7vw, 30px); }
       .character {
-        width: 38vw;
+        height: min(57vh, 455px); max-width: 44vw;
+        bottom: max(2%, env(safe-area-inset-bottom));
       }
-
-      .his.move-center {
-        transform: translateX(30vw);
-      }
-
-      .her.kiss {
-        transform: translateX(-28vw);
-      }
-
-      .date-reveal {
-        top: 12%;
-      }
-
-      .date-caption {
-        font-size: 13px;
-      }
-
-      .date {
-        font-size: clamp(58px, 16vw, 90px);
-      }
-
-      .time {
-        font-size: 28px;
-      }
-
-      .venue {
-        font-size: 16px;
-      }
+      .his { left: 3vw; }
+      .her { right: 3vw; }
+      .his.move-center { left: calc(50% - var(--figure-width) - 5px); }
+      .her.kiss { right: calc(50% - var(--figure-width) - 5px); }
+      .heart-line { stroke-width: 9; }
     }
-
-    @media (max-height: 600px) {
-      .characters {
-        height: 300px;
-        bottom: 2%;
-      }
-
-      .date-reveal {
-        top: 5%;
-      }
+    @media (max-height: 620px) and (orientation: landscape) {
+      .date-reveal { top: 4%; }
+      .character { height: 76vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .heart-outline.draw .heart-line { animation-duration: .01ms; }
     }
   </style>
 </head>
-
 <body>
-
-  <!-- ПАРОЛЬ -->
-  <div class="password-screen" id="passwordScreen">
+  <section class="password-screen" id="passwordScreen">
     <div class="password-box">
       <h1>натыкай пароль</h1>
-
-      <input
-        class="password-input"
-        id="passwordInput"
-        type="password"
-        placeholder="••••••••••••"
-        autocomplete="off"
-      >
-
-      <br>
-
-      <button class="password-button" onclick="checkPassword()">
-        войти
-      </button>
-
-      <div class="error" id="error"></div>
+      <input class="password-input" id="passwordInput" type="password"
+        placeholder="••••••••••••" autocomplete="off" aria-label="Пароль">
+      <button class="password-button" id="passwordButton" type="button">войти</button>
+      <div class="error" id="error" aria-live="polite"></div>
     </div>
-  </div>
+  </section>
 
-  <!-- ЭКРАН С НАУШНИКАМИ -->
-  <div class="intro" id="intro">
+  <section class="intro" id="intro">
     <p>пожалуйста, надень наушники</p>
-    <button class="start-button" id="startButton" onclick="startSurprise()">
-      клац
-    </button>
-  </div>
+    <button class="start-button" id="startButton" type="button">клац</button>
+  </section>
 
-  <!-- МУЗЫКА -->
   <audio id="music" src="song.mp3" preload="auto"></audio>
 
-  <!-- СЦЕНА -->
-  <div class="scene" id="scene">
-
+  <main class="scene" id="scene">
     <div class="date-reveal">
-      <div class="date-caption reveal-item" id="caption">
-        У НАС С ТОБОЙ СВИДАНИЕ
-      </div>
-
-      <div class="date reveal-item" id="date">
-        06.02
-      </div>
-
-      <div class="time reveal-item" id="time">
-        20:00
-      </div>
-
-      <div class="venue reveal-item" id="venue">
-        vk stadium
-      </div>
+      <div class="date-caption reveal-item" id="caption">У НАС С ТОБОЙ СВИДАНИЕ</div>
+      <div class="date reveal-item" id="date">06.02</div>
+      <div class="time reveal-item" id="time">20:00</div>
+      <div class="venue reveal-item" id="venue">vk stadium</div>
     </div>
 
-    <div class="characters">
-      <img src="his.png" class="character his" alt="Он">
+    <img src="his_cutout.png" class="character his" id="hisCharacter" alt="Он">
+    <img src="her_cutout.png" class="character her" id="herCharacter" alt="Она">
 
-      <img
-        src="her.png"
-        class="character her"
-        id="herCharacter"
-        alt="Она"
-      >
-    </div>
-
-  </div>
+    <svg class="heart-outline" id="heart" viewBox="0 0 1000 1000"
+      preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path class="heart-line" pathLength="1000"
+        d="M500 850
+           C 250 650, 80 470, 80 290
+           C 80 150, 200 70, 330 70
+           C 410 70, 470 110, 500 170
+           C 530 110, 590 70, 670 70
+           C 800 70, 920 150, 920 290
+           C 920 470, 750 650, 500 850 Z" />
+    </svg>
+  </main>
 
   <script>
     const correctPassword = "7#4L0vVv4y0U!mYb0y~<33";
+    const passwordInput = document.getElementById("passwordInput");
+    const passwordScreen = document.getElementById("passwordScreen");
+    const intro = document.getElementById("intro");
+    const scene = document.getElementById("scene");
+    const errorMessage = document.getElementById("error");
+
+    document.getElementById("passwordButton").addEventListener("click", checkPassword);
+    passwordInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") checkPassword();
+    });
 
     function checkPassword() {
-      const input = document.getElementById("passwordInput");
-      const error = document.getElementById("error");
-      const passwordScreen = document.getElementById("passwordScreen");
-      const intro = document.getElementById("intro");
-
-      if (input.value === correctPassword) {
+      if (passwordInput.value === correctPassword) {
+        errorMessage.textContent = "";
         passwordScreen.classList.add("hide");
-
-        setTimeout(() => {
-          intro.classList.add("active");
-        }, 500);
-
+        window.setTimeout(() => intro.classList.add("active"), 450);
       } else {
-        error.textContent = "не то:( попробуй еще раз!!";
-        input.value = "";
-        input.focus();
+        errorMessage.textContent = "не то:( попробуй еще раз!!";
+        passwordInput.value = "";
+        passwordInput.focus();
       }
     }
 
-    // Вход по Enter
-    document.getElementById("passwordInput").addEventListener("keydown", function(event) {
-      if (event.key === "Enter") {
-        checkPassword();
-      }
-    });
+    document.getElementById("startButton").addEventListener("click", startSurprise);
 
     function startSurprise() {
       const music = document.getElementById("music");
-      const intro = document.getElementById("intro");
-      const scene = document.getElementById("scene");
-      const his = document.querySelector(".his");
+      const his = document.getElementById("hisCharacter");
       const her = document.getElementById("herCharacter");
+      const heart = document.getElementById("heart");
+      document.getElementById("startButton").disabled = true;
 
-      const caption = document.getElementById("caption");
-      const date = document.getElementById("date");
-      const time = document.getElementById("time");
-      const venue = document.getElementById("venue");
-
-      const button = document.getElementById("startButton");
-
-      button.disabled = true;
-
-      // Запускаем музыку
-      music.play().catch(error => {
-        console.log("Не удалось запустить музыку:", error);
+      music.play().catch((error) => {
+        console.warn("Музыка не запустилась. Проверь файл song.mp3.", error);
       });
 
-      // Показываем сцену
       intro.classList.add("hide");
       scene.classList.add("active");
 
-      // Сначала он плавно двигается к центру
-      setTimeout(() => {
-        his.classList.add("move-center");
-      }, 100);
+      window.setTimeout(() => his.classList.add("move-center"), 100);
+      window.setTimeout(() => her.classList.add("kiss"), 2700);
 
-      // После этого она медленно приближается к нему
-      setTimeout(() => {
-        her.classList.add("kiss");
-      }, 2700);
-
-      // Когда персонажи встретились, появляется текст
-      setTimeout(() => {
-        caption.classList.add("show");
-      }, 7400);
-
-      setTimeout(() => {
-        date.classList.add("show");
-      }, 8400);
-
-      setTimeout(() => {
-        time.classList.add("show");
-      }, 9400);
-
-      setTimeout(() => {
-        venue.classList.add("show");
-      }, 10400);
+      window.setTimeout(() => document.getElementById("caption").classList.add("show"), 7400);
+      window.setTimeout(() => document.getElementById("date").classList.add("show"), 8400);
+      window.setTimeout(() => document.getElementById("time").classList.add("show"), 9400);
+      window.setTimeout(() => document.getElementById("venue").classList.add("show"), 10400);
+      window.setTimeout(() => heart.classList.add("draw"), 11600);
     }
   </script>
-
 </body>
 </html>
